@@ -52,67 +52,81 @@ export function HomePage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-amber-50 to-orange-50">
+    <div className="min-h-screen bg-gradient-to-br from-primary-50 via-accent-50 to-primary-100">
       {/* Header */}
-      <header className="bg-white/80 backdrop-blur-sm border-b border-amber-200 px-6 py-4">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <h1 className="text-2xl font-bold text-amber-900">Poetry Workspace</h1>
-          
-          <div className="flex items-center gap-4">
-            {/* Quick Capture */}
-            <form onSubmit={handleQuickCapture} className="flex items-center gap-2">
-              <input
-                type="text"
-                value={quickCapture}
-                onChange={(e) => setQuickCapture(e.target.value)}
-                placeholder="Capture a thought..."
-                className="px-4 py-2 rounded-lg border border-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-500 bg-white/90"
-              />
-              <button
-                type="submit"
-                className="p-2 bg-amber-600 text-white rounded-lg hover:bg-amber-700 transition-colors"
-              >
-                <PlusCircle size={20} />
-              </button>
-            </form>
-            
-            {/* User Profile */}
-            <UserProfile />
+      <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-200 shadow-soft">
+        <div className="max-w-7xl mx-auto px-6 py-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 bg-gradient-to-br from-primary-500 to-primary-700 rounded-lg flex items-center justify-center shadow-medium">
+                <FileText size={20} className="text-white" />
+              </div>
+              <h1 className="text-2xl font-display font-bold bg-gradient-to-r from-primary-700 to-primary-900 bg-clip-text text-transparent">
+                Poetry Workspace
+              </h1>
+            </div>
+
+            <div className="flex items-center gap-3">
+              {/* Quick Capture */}
+              <form onSubmit={handleQuickCapture} className="flex items-center gap-2">
+                <input
+                  type="text"
+                  value={quickCapture}
+                  onChange={(e) => setQuickCapture(e.target.value)}
+                  placeholder="Capture a thought..."
+                  className="w-72 input-field text-sm"
+                />
+                <button
+                  type="submit"
+                  className="p-2.5 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-all duration-200 shadow-soft hover:shadow-medium hover:scale-105 active:scale-95"
+                >
+                  <PlusCircle size={18} />
+                </button>
+              </form>
+
+              {/* User Profile */}
+              <UserProfile />
+            </div>
           </div>
         </div>
       </header>
 
       {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-6 py-8">
+      <main className="max-w-7xl mx-auto px-6 py-10">
         {/* Welcome Section */}
-        <div className="text-center py-16">
-          <h2 className="text-4xl font-bold text-amber-900 mb-4">
+        <div className="text-center py-12 animate-fade-in">
+          <h2 className="text-5xl font-display font-bold bg-gradient-to-r from-primary-800 via-primary-600 to-accent-700 bg-clip-text text-transparent mb-5 leading-tight">
             Your Creative Canvas Awaits
           </h2>
-          <p className="text-xl text-amber-700 mb-8 max-w-2xl mx-auto">
-            Capture fleeting thoughts, arrange them like notes on a corkboard, 
+          <p className="text-lg text-gray-600 mb-10 max-w-2xl mx-auto leading-relaxed">
+            Capture fleeting thoughts, arrange them like notes on a corkboard,
             and watch your poetry emerge organically.
           </p>
-          
-          <div className="flex justify-center gap-4">
-            <button className="flex items-center gap-2 bg-amber-600 text-white px-6 py-3 rounded-lg hover:bg-amber-700 transition-colors">
-              <PlusCircle size={20} />
+
+          <div className="flex justify-center gap-4 mb-12">
+            <button className="btn-primary flex items-center gap-2 group">
+              <PlusCircle size={20} className="group-hover:rotate-90 transition-transform duration-300" />
               New Poem Canvas
             </button>
-            <button className="flex items-center gap-2 border border-amber-600 text-amber-600 px-6 py-3 rounded-lg hover:bg-amber-50 transition-colors">
-              <FileText size={20} />
+            <button className="btn-secondary flex items-center gap-2 group">
+              <FileText size={20} className="group-hover:scale-110 transition-transform duration-200" />
               View Projects
             </button>
           </div>
         </div>
 
         {/* Poetry Canvas */}
-        <PoetryCanvas 
-          cards={cards}
-          onCardsChange={setCards}
-          onQuickCapture={addCard}
-        />
+        <div className="animate-slide-up">
+          <PoetryCanvas
+            cards={cards}
+            onCardsChange={setCards}
+            onQuickCapture={addCard}
+          />
+        </div>
       </main>
+
+      {/* Decorative Elements */}
+      <div className="fixed bottom-0 left-0 w-full h-1 bg-gradient-to-r from-primary-400 via-accent-400 to-primary-400 opacity-50"></div>
     </div>
   );
 }

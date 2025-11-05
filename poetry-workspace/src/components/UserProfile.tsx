@@ -20,66 +20,69 @@ export function UserProfile() {
     <div className="relative">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 px-3 py-2 rounded-lg bg-white/90 border border-amber-300 hover:bg-amber-50 transition-colors"
+        className="flex items-center gap-2 px-3 py-2 rounded-lg bg-white border border-gray-200 hover:bg-gray-50 hover:shadow-soft transition-all duration-200 group"
       >
-        <div className="w-8 h-8 bg-amber-100 rounded-full flex items-center justify-center">
+        <div className="w-8 h-8 bg-gradient-to-br from-primary-100 to-primary-200 rounded-full flex items-center justify-center ring-2 ring-white shadow-soft">
           {user.photoURL ? (
-            <img 
-              src={user.photoURL} 
-              alt="Profile" 
-              className="w-8 h-8 rounded-full"
+            <img
+              src={user.photoURL}
+              alt="Profile"
+              className="w-8 h-8 rounded-full object-cover"
             />
           ) : (
-            <User size={16} className="text-amber-600" />
+            <User size={16} className="text-primary-700" />
           )}
         </div>
-        <span className="text-sm text-amber-900 hidden sm:block">
+        <span className="text-sm font-medium text-gray-700 hidden sm:block group-hover:text-gray-900 transition-colors">
           {user.displayName || user.email?.split('@')[0]}
         </span>
-        <ChevronDown size={16} className="text-amber-600" />
+        <ChevronDown
+          size={16}
+          className={`text-gray-500 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
+        />
       </button>
 
       {isOpen && (
         <>
           {/* Backdrop */}
-          <div 
-            className="fixed inset-0 z-10" 
+          <div
+            className="fixed inset-0 z-10 bg-black/5 backdrop-blur-[1px]"
             onClick={() => setIsOpen(false)}
           />
-          
+
           {/* Dropdown */}
-          <div className="absolute right-0 mt-2 w-64 bg-white border border-amber-200 rounded-lg shadow-lg z-20">
-            <div className="p-4 border-b border-amber-100">
+          <div className="absolute right-0 mt-3 w-72 bg-white border border-gray-200 rounded-xl shadow-strong z-20 animate-slide-up">
+            <div className="p-4 border-b border-gray-100 bg-gradient-to-br from-primary-50/50 to-accent-50/50">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-amber-100 rounded-full flex items-center justify-center">
+                <div className="w-12 h-12 bg-gradient-to-br from-primary-100 to-primary-200 rounded-full flex items-center justify-center ring-2 ring-white shadow-medium">
                   {user.photoURL ? (
-                    <img 
-                      src={user.photoURL} 
-                      alt="Profile" 
-                      className="w-10 h-10 rounded-full"
+                    <img
+                      src={user.photoURL}
+                      alt="Profile"
+                      className="w-12 h-12 rounded-full object-cover"
                     />
                   ) : (
-                    <User size={20} className="text-amber-600" />
+                    <User size={24} className="text-primary-700" />
                   )}
                 </div>
-                <div>
-                  <p className="font-medium text-amber-900">
+                <div className="flex-1 min-w-0">
+                  <p className="font-semibold text-gray-900 truncate">
                     {user.displayName || 'Poet'}
                   </p>
-                  <p className="text-sm text-amber-600">
+                  <p className="text-sm text-gray-600 truncate">
                     {user.email}
                   </p>
                 </div>
               </div>
             </div>
-            
+
             <div className="p-2">
               <button
                 onClick={handleLogout}
-                className="w-full flex items-center gap-2 px-3 py-2 text-left text-red-600 hover:bg-red-50 rounded-md transition-colors"
+                className="w-full flex items-center gap-3 px-4 py-2.5 text-left text-red-600 hover:bg-red-50 rounded-lg transition-all duration-200 group"
               >
-                <LogOut size={16} />
-                Sign Out
+                <LogOut size={18} className="group-hover:scale-110 transition-transform" />
+                <span className="font-medium">Sign Out</span>
               </button>
             </div>
           </div>
