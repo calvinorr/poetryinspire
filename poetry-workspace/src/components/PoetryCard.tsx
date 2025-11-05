@@ -19,11 +19,19 @@ interface PoetryCardProps {
 }
 
 const cardColors = {
-  word: 'bg-blue-100 border-blue-300 text-blue-900',
-  phrase: 'bg-green-100 border-green-300 text-green-900', 
-  line: 'bg-purple-100 border-purple-300 text-purple-900',
-  theme: 'bg-orange-100 border-orange-300 text-orange-900',
-  inspiration: 'bg-pink-100 border-pink-300 text-pink-900',
+  word: 'bg-gradient-to-br from-blue-50 to-blue-100 border-blue-300 text-blue-900',
+  phrase: 'bg-gradient-to-br from-green-50 to-green-100 border-green-300 text-green-900',
+  line: 'bg-gradient-to-br from-purple-50 to-purple-100 border-purple-300 text-purple-900',
+  theme: 'bg-gradient-to-br from-orange-50 to-orange-100 border-orange-300 text-orange-900',
+  inspiration: 'bg-gradient-to-br from-pink-50 to-pink-100 border-pink-300 text-pink-900',
+};
+
+const cardAccents = {
+  word: 'hover:border-blue-400 focus-within:ring-blue-400',
+  phrase: 'hover:border-green-400 focus-within:ring-green-400',
+  line: 'hover:border-purple-400 focus-within:ring-purple-400',
+  theme: 'hover:border-orange-400 focus-within:ring-orange-400',
+  inspiration: 'hover:border-pink-400 focus-within:ring-pink-400',
 };
 
 export function PoetryCard({ card, onUpdate, onDelete, isSelected, onSelect }: PoetryCardProps) {
@@ -88,24 +96,30 @@ export function PoetryCard({ card, onUpdate, onDelete, isSelected, onSelect }: P
 
   return (
     <div
-      className={`absolute select-none cursor-move transition-all duration-200 ${
-        isSelected ? 'ring-2 ring-amber-500 ring-opacity-50' : ''
-      } ${isDragging ? 'z-50 scale-105' : 'z-10'}`}
-      style={{ 
-        left: card.x, 
+      className={`absolute select-none cursor-move transition-all duration-300 ease-out group ${
+        isSelected ? 'ring-2 ring-primary-400 ring-opacity-60' : ''
+      } ${isDragging ? 'z-50 scale-110' : 'z-10'}`}
+      style={{
+        left: card.x,
         top: card.y,
         transform: isDragging ? 'rotate(2deg)' : 'rotate(0deg)',
       }}
       onMouseDown={handleMouseDown}
     >
       <div className={`
-        relative p-3 rounded-lg border-2 shadow-md hover:shadow-lg transition-all
-        min-w-24 max-w-64 ${cardColors[card.type]}
-        ${isDragging ? 'shadow-xl' : ''}
+        relative p-4 rounded-xl border-2 shadow-card hover:shadow-card-hover
+        transition-all duration-300
+        min-w-32 max-w-72
+        ${cardColors[card.type]}
+        ${cardAccents[card.type]}
+        ${isDragging ? 'shadow-strong scale-105' : ''}
+        backdrop-blur-sm
       `}>
         {/* Drag Handle */}
-        <div className="absolute -left-2 top-1/2 -translate-y-1/2 text-gray-400 opacity-0 group-hover:opacity-100 transition-opacity">
-          <GripVertical size={16} />
+        <div className="absolute -left-3 top-1/2 -translate-y-1/2 text-gray-500 opacity-0 group-hover:opacity-100 transition-all duration-200 cursor-grab active:cursor-grabbing">
+          <div className="bg-white rounded-full p-1 shadow-soft">
+            <GripVertical size={14} />
+          </div>
         </div>
 
         {/* Content */}
@@ -115,8 +129,8 @@ export function PoetryCard({ card, onUpdate, onDelete, isSelected, onSelect }: P
             onChange={(e) => setEditContent(e.target.value)}
             onKeyDown={handleKeyDown}
             onBlur={handleEdit}
-            className="w-full bg-transparent border-none outline-none resize-none text-sm font-medium"
-            rows={editContent.split('\n').length}
+            className="w-full bg-transparent border-none outline-none resize-none text-sm font-medium leading-relaxed focus:ring-0"
+            rows={Math.max(editContent.split('\n').length, 1)}
             autoFocus
           />
         ) : (
@@ -125,25 +139,35 @@ export function PoetryCard({ card, onUpdate, onDelete, isSelected, onSelect }: P
           </p>
         )}
 
-        {/* Card Type Label */}
-        <div className="text-xs opacity-60 mt-1 capitalize">
-          {card.type}
+        {/* Card Type Badge */}
+        <div className="flex items-center justify-between mt-2 pt-2 border-t border-current opacity-20">
+          <span className="text-2xs font-mono uppercase tracking-wider opacity-75">
+            {card.type}
+          </span>
         </div>
 
         {/* Action Buttons */}
-        <div className="absolute -top-2 -right-2 flex gap-1 opacity-0 hover:opacity-100 transition-opacity">
+        <div className="absolute -top-2.5 -right-2.5 flex gap-1.5 opacity-0 group-hover:opacity-100 transition-all duration-200 scale-90 group-hover:scale-100">
           <button
             onClick={handleEdit}
-            className="p-1 bg-white rounded-full shadow-md hover:bg-gray-50 transition-colors"
+            className="p-1.5 bg-white rounded-full shadow-medium hover:shadow-strong hover:bg-gray-50 transition-all duration-200 hover:scale-110 active:scale-95"
+            title="Edit"
           >
-            <Edit3 size={12} />
+            <Edit3 size={13} className="text-gray-600" />
           </button>
           <button
             onClick={() => onDelete(card.id)}
-            className="p-1 bg-white rounded-full shadow-md hover:bg-red-50 transition-colors text-red-600"
+            className="p-1.5 bg-white rounded-full shadow-medium hover:shadow-strong hover:bg-red-50 transition-all duration-200 text-red-500 hover:text-red-600 hover:scale-110 active:scale-95"
+            title="Delete"
           >
-            <X size={12} />
+            <X size={13} />
           </button>
+        </div>
+
+        {/* Decorative corner accent */}
+        <div className="absolute bottom-0 right-0 w-6 h-6 opacity-10">
+          <div className="absolute bottom-1 right-1 w-1 h-3 bg-current rounded-full"></div>
+          <div className="absolute bottom-1 right-1 w-3 h-1 bg-current rounded-full"></div>
         </div>
       </div>
     </div>
